@@ -1,18 +1,28 @@
 import * as vscode from 'vscode';
+import { LanguageClient, TransportKind } from 'vscode-languageclient/node';
 import { CompilerCommands } from './compiler/commands';
-import { Diagnostics } from './compiler/diagnostics';
 import { locateCompiler } from './compiler/compilerManager';
-import { execute } from './compiler/process';
-import { registerLanguageProviders } from './providers/languageProviders';
-import { Action } from './core';
-export function activate(context: vscode.ExtensionContext): void {
-    const diagnostics = new Diagnostics();
-    const commands = new CompilerCommands(diagnostics);
-    context.subscriptions.push(diagnostics, commands);
-    registerLanguageProviders(context);
-    for (const action of ['build', 'buildRelease', 'check', 'run', 'formatProject'] as const satisfies readonly Action[]) {
+import { execute, ProcessResult } from './compiler/process';
+import { registerTests } from './testing/testController';
+import { registerDebugging } from './debug/debugger';
+export async function activate(context: vscode.ExtensionContext): Promise<void> {
+    const diagnostics = vscode.languages.createDiagnosticCollection('adamantium');
+    const server = context.asAbsolutePath('dist/server/main.js');
+    const client = new LanguageClient('adamantium', 'Adamantium Language Server', { run: { module: server, transport: TransportKind.ipc }, debug: { module: server, transport: TransportKind.ipc } }, {
+        documentSelector: [{ language: 'adamantium', scheme: 'file' }],
+        initializationOptions: { allowCompilerExecution: vscode.workspace.isTrusted, clientCompilerBridge: true },
+        synchronize: { configurationSection: 'adamantium', fileEvents: vscode.workspace.createFileSystemWatcher('**/*.ad') },
+        middleware: { handleDiagnostics: (uri, items) => { diagnostics.set(uri, items); } }
+    });
+    client.onRequest('adamantium/compilerPath', ({ uri }: {
+        uri: string;
+    }) => locateCompiler(vscode.Uri.parse(uri)));
+    context.subscriptions.push(diagnostics, client, vscode.workspace.onDidGrantWorkspaceTrust(() => { void client.sendNotification('adamantium/trust', true); }));
+    await client.start();
+    const commands = new CompilerCommands((uri, action, mode, token) => client.sendRequest<ProcessResult>('adamantium/execute', { uri, action, mode }, token));
+    context.subscriptions.push(commands);
+    for (const action of ['build', 'buildRelease', 'check', 'run', 'formatProject'] as const)
         context.subscriptions.push(vscode.commands.registerCommand(`adamantium.${action}`, () => commands.perform(action)));
-    }
     context.subscriptions.push(vscode.commands.registerCommand('adamantium.selectCompiler', async () => {
         const selected = await vscode.window.showOpenDialog({ canSelectMany: false, canSelectFiles: true, canSelectFolders: false, openLabel: 'Select Adamantium Compiler' });
         if (selected?.[0]) {
@@ -24,8 +34,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }));
     context.subscriptions.push(vscode.commands.registerCommand('adamantium.version', async () => {
         try {
-            const uri = vscode.window.activeTextEditor?.document.uri;
-            const compiler = await locateCompiler(uri);
+            const compiler = await locateCompiler(vscode.window.activeTextEditor?.document.uri);
             const result = await execute(compiler, ['--version'], vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? context.extensionPath, 10000);
             if (result.code !== 0)
                 throw new Error(result.stderr || `Compiler exited with ${result.code}.`);
@@ -35,19 +44,6 @@ export function activate(context: vscode.ExtensionContext): void {
             void vscode.window.showErrorMessage(error instanceof Error ? error.message : String(error));
         }
     }));
-    const schedule = (document: vscode.TextDocument): void => { void commands.schedule(document).catch(error => commands.output.appendLine(String(error))); };
-    context.subscriptions.push(vscode.workspace.onDidOpenTextDocument(schedule), vscode.workspace.onDidSaveTextDocument(schedule));
-    context.subscriptions.push(vscode.workspace.onDidChangeTextDocument(event => {
-        if (event.document.languageId === 'adamantium') {
-            commands.invalidate(event.document.uri.fsPath);
-        }
-    }));
-    context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
-        if (event.affectsConfiguration('adamantium')) {
-            commands.cancel();
-            diagnostics.clear();
-            vscode.workspace.textDocuments.forEach(schedule);
-        }
-    }), vscode.workspace.onDidGrantWorkspaceTrust(() => vscode.workspace.textDocuments.forEach(schedule)));
-    vscode.workspace.textDocuments.forEach(schedule);
+    registerTests(context, commands.output);
+    registerDebugging(context, commands.output);
 }

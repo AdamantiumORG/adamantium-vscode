@@ -62,7 +62,7 @@ export interface Token {
     end: number;
 }
 export function tokens(source: string): Token[] {
-    const pattern = /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\])*"|[A-Za-z_][A-Za-z_0-9]*|\d+(?:_?\d)*|[^\s]/g;
+    const pattern = /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)|"(?:\\.|[^"\\])*(?:"|$)|[A-Za-z_][A-Za-z_0-9]*|\d+(?:_?\d)*|[^\s]/g;
     return [...source.matchAll(pattern)].filter(m => !m[0].startsWith('//') && !m[0].startsWith('/*') && !m[0].startsWith('"'))
         .map(m => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
 }
@@ -139,13 +139,13 @@ export function resolveSymbol(symbols: SourceSymbol[], name: string, offset: num
     return symbols.filter(symbol => symbol.name === name && symbol.scopeStart <= offset && symbol.scopeEnd >= offset && (!['variable', 'parameter'].includes(symbol.kind) || symbol.start <= offset))
         .sort((a, b) => b.scopeStart - a.scopeStart || b.start - a.start)[0];
 }
-
 // Renderer::display expands tabs at four-column stops and measures terminal width.
 export function displayColumnToUtf16(line: string, column: number): number {
     let width = 0;
-    for (const {segment, index} of new Intl.Segmenter().segment(line)) {
+    for (const { segment, index } of new Intl.Segmenter().segment(line)) {
         const next = width + (segment === '\t' ? 4 - width % 4 : stringWidth(segment.replace(/[\x00-\x1f\x7f-\x9f]/g, '�')));
-        if (next > column) return index;
+        if (next > column)
+            return index;
         width = next;
     }
     return line.length;

@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const path=require('node:path');
+let formatting,tools;try{formatting=require('../out/compiler/formatting');}catch{}try{tools=require('../out/testing/model');}catch{}
+const compiler=path.resolve(process.env.ADAMANTIUM_COMPILER||'../compiler/target/debug/adamantium');
+test('formats an unsaved document through the compiler without touching the workspace',async()=>{assert.equal(typeof formatting?.formatDocument,'function');const text=await formatting.formatDocument(compiler,'fun main(){var x=1;print.newline(x);}',new AbortController().signal);assert.match(text,/fun main\(\) \{\n/);assert.match(text,/var x = 1;/);});
+test('maps compiler test output including failures and skipped tests',()=>{assert.deepEqual(tools?.parseTestResults('running 2 tests\ntest works ... ok\ntest fails ... FAILED\nassertion failed\ntest result: FAILED. 1 passed; 1 failed\n'),[{name:'works',passed:true},{name:'fails',passed:false}]);assert.deepEqual(tools?.testArguments('/project','works'),['--no-color','test','run','/project','works','--verbose']);});

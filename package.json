@@ -1,29 +1,34 @@
 {
   "name": "adamantium",
   "displayName": "Adamantium",
-  "description": "Language support for the Adamantium compiler",
-  "version": "0.1.0",
+  "description": "Adamantium language server, compiler tools, native debugging and Test Explorer",
+  "version": "0.2.0",
   "publisher": "adamantium-language",
   "license": "GPL-3.0-only",
   "engines": {
     "vscode": "^1.90.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Debuggers",
+    "Testing"
   ],
-  "main": "./out/extension.js",
+  "main": "./dist/extension.js",
   "extensionKind": [
     "workspace"
   ],
   "activationEvents": [
-    "onLanguage:adamantium"
+    "onLanguage:adamantium",
+    "workspaceContains:**/code/tests.ad",
+    "onDebugResolve:adamantium"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": "limited",
       "description": "Compiler execution requires a trusted workspace.",
       "restrictedConfigurations": [
-        "adamantium.compilerPath"
+        "adamantium.compilerPath",
+        "adamantium.debuggerPath"
       ]
     },
     "virtualWorkspaces": false
@@ -35,7 +40,8 @@
     "vscode:prepublish": "npm run bundle",
     "package": "vsce package --no-dependencies --allow-missing-repository",
     "test:host": "code --extensionDevelopmentPath=. --extensionTestsPath=./test/host.cjs",
-    "bundle": "npm run compile && esbuild out/extension.js --bundle --platform=node --external:vscode --outfile=out/extension.js --allow-overwrite"
+    "bundle": "npm run compile && esbuild out/extension.js out/server/main.js --bundle --platform=node --external:vscode --outdir=dist --outbase=out",
+    "server": "node dist/server/main.js --stdio"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
@@ -100,6 +106,18 @@
       {
         "command": "adamantium.formatProject",
         "title": "Adamantium: Format Project"
+      },
+      {
+        "command": "adamantium.debug",
+        "title": "Adamantium: Debug Native Program"
+      },
+      {
+        "command": "adamantium.refreshTests",
+        "title": "Adamantium: Refresh Tests"
+      },
+      {
+        "command": "adamantium.runTests",
+        "title": "Adamantium: Run Tests"
       }
     ],
     "configuration": {
@@ -124,7 +142,7 @@
           "type": "boolean",
           "default": true,
           "scope": "resource",
-          "description": "Check saved projects on open and save."
+          "description": "Check saved projects through the language server on open and save."
         },
         "adamantium.enableCompletion": {
           "type": "boolean",
@@ -135,6 +153,24 @@
           "type": "boolean",
           "default": true,
           "scope": "resource"
+        },
+        "adamantium.debugger": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "lldb",
+            "cppdbg",
+            "cppvsdbg"
+          ],
+          "default": "auto",
+          "scope": "resource",
+          "description": "Native debug adapter. Install CodeLLDB or Microsoft C/C++."
+        },
+        "adamantium.debuggerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Optional GDB/LLDB MI executable for Microsoft C/C++."
         }
       }
     },
@@ -173,9 +209,51 @@
           }
         ]
       }
+    ],
+    "debuggers": [
+      {
+        "type": "adamantium",
+        "label": "Adamantium (generated native code)",
+        "languages": [
+          "adamantium"
+        ],
+        "initialConfigurations": [
+          {
+            "type": "adamantium",
+            "request": "launch",
+            "name": "Debug Adamantium (generated native code)",
+            "stopOnEntry": true
+          }
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [],
+            "properties": {
+              "project": {
+                "type": "string",
+                "description": "Optional project directory; defaults to the active Adamantium project."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "dependencies": {
-    "string-width": "^4.2.3"
+    "string-width": "^4.2.3",
+    "vscode-languageclient": "^9.0.1",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.16"
   }
 }
