@@ -1,0 +1,112 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Adamantium",
+  "scopeName": "source.adamantium",
+  "patterns": [
+    {
+      "match": "//.*$",
+      "name": "comment.line.double-slash.adamantium"
+    },
+    {
+      "begin": "/\\*",
+      "end": "\\*/",
+      "name": "comment.block.adamantium"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.adamantium",
+      "patterns": [
+        {
+          "match": "\\\\[nrt\"\\\\0]",
+          "name": "constant.character.escape.adamantium"
+        }
+      ]
+    },
+    {
+      "match": "\\b(?:print\\.(?:newline|sameline)|input|assert|panic|warn|exit)\\b",
+      "name": "support.function.adamantium"
+    },
+    {
+      "match": "\\b(fun)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.declaration.adamantium"
+        },
+        "2": {
+          "name": "entity.name.function.adamantium"
+        }
+      }
+    },
+    {
+      "match": "\\b(class|enum|trait|define)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.declaration.adamantium"
+        },
+        "2": {
+          "name": "entity.name.type.adamantium"
+        }
+      }
+    },
+    {
+      "begin": "\\b(pack|use|mod)\\s+",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.adamantium"
+        }
+      },
+      "end": "(?=;|$)",
+      "patterns": [
+        {
+          "match": "[A-Za-z_]\\w*(?:/[A-Za-z_]\\w*)*",
+          "name": "entity.name.namespace.adamantium"
+        },
+        {
+          "match": "[:,\\[\\]]",
+          "name": "punctuation.separator.adamantium"
+        }
+      ]
+    },
+    {
+      "match": "\\b(?:true|false|None)\\b",
+      "name": "constant.language.adamantium"
+    },
+    {
+      "match": "\\b(?:int|i8|i16|i32|i64|u|u8|u16|u32|u64|float|f32|f64|f128|string|bool|List|Optional|Task|Channel|Actor)\\b",
+      "name": "storage.type.adamantium"
+    },
+    {
+      "match": "\\b(?:and|assert|break|ch|changeable|class|continue|define|else|enum|exit|for|fun|if|implements|in|loop|match|mod|not|offset|oofset|or|pack|panic|print|priv|pub|return|static|stc|trait|try|until|use|var|variable|warn|while)\\b",
+      "name": "keyword.control.adamantium"
+    },
+    {
+      "match": "\\b\\d(?:_?\\d)*(?:\\.\\d(?:_?\\d)*)?(?:[eE][+-]?\\d(?:_?\\d)*)?\\b",
+      "name": "constant.numeric.adamantium"
+    },
+    {
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*:)",
+      "name": "variable.parameter.adamantium"
+    },
+    {
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*(?:<[^;{}]*>)?\\s*\\()",
+      "name": "entity.name.function.adamantium"
+    },
+    {
+      "match": "\\b[A-Za-z_]\\w*",
+      "name": "variable.other.adamantium"
+    },
+    {
+      "match": "=\\+|=-|=\\*|=/|<-|->|=>|\\.\\.|&&|\\|\\||[+*/%=!<>&|$.-]",
+      "name": "keyword.operator.adamantium"
+    },
+    {
+      "match": "[{}()\\[\\]]",
+      "name": "punctuation.section.adamantium"
+    },
+    {
+      "match": "[;:,#]",
+      "name": "punctuation.separator.adamantium"
+    }
+  ]
+}

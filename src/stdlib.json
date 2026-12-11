@@ -1,0 +1,260 @@
+{
+  "std/async": [],
+  "std/collections": [
+    {
+      "name": "HashMap",
+      "kind": "class",
+      "detail": "class HashMap<K,V>(storage_keys:List[K], storage_values:List[V], storage_states:List[u8], storage_size:u64, storage_used:u64)"
+    },
+    {
+      "name": "HashSet",
+      "kind": "class",
+      "detail": "class HashSet<T>(storage_keys:List[T], storage_values:List[bool], storage_states:List[u8], storage_size:u64, storage_used:u64)"
+    }
+  ],
+  "std/io": [
+    {
+      "name": "read_line",
+      "kind": "function",
+      "detail": "fun read_line() result:string"
+    },
+    {
+      "name": "read",
+      "kind": "function",
+      "detail": "fun read(prompt:string) result:string"
+    },
+    {
+      "name": "write",
+      "kind": "function",
+      "detail": "fun write(text:string) result:None"
+    },
+    {
+      "name": "writeln",
+      "kind": "function",
+      "detail": "fun writeln(text:string) result:None"
+    }
+  ],
+  "std/lists": [
+    {
+      "name": "length",
+      "kind": "function",
+      "detail": "fun length<T>(values:List[T]) result:int"
+    },
+    {
+      "name": "is_empty",
+      "kind": "function",
+      "detail": "fun is_empty<T>(values:List[T]) result:bool"
+    },
+    {
+      "name": "first",
+      "kind": "function",
+      "detail": "fun first<T>(values:List[T]) result:T"
+    },
+    {
+      "name": "last",
+      "kind": "function",
+      "detail": "fun last<T>(values:List[T]) result:T"
+    },
+    {
+      "name": "contains",
+      "kind": "function",
+      "detail": "fun contains<T>(values:List[T],needle:T) result:bool"
+    },
+    {
+      "name": "count",
+      "kind": "function",
+      "detail": "fun count<T>(values:List[T],needle:T) result:int"
+    },
+    {
+      "name": "index_of",
+      "kind": "function",
+      "detail": "fun index_of<T>(values:List[T],needle:T) result:int"
+    },
+    {
+      "name": "last_index_of",
+      "kind": "function",
+      "detail": "fun last_index_of<T>(values:List[T],needle:T) result:int"
+    },
+    {
+      "name": "reversed",
+      "kind": "function",
+      "detail": "fun reversed<T>(values:List[T]) result:List[T]"
+    },
+    {
+      "name": "filled",
+      "kind": "function",
+      "detail": "fun filled<T>(values:List[T],value:T) result:List[T]"
+    },
+    {
+      "name": "rotated",
+      "kind": "function",
+      "detail": "fun rotated<T>(values:List[T],steps:int) result:List[T]"
+    },
+    {
+      "name": "sorted",
+      "kind": "function",
+      "detail": "fun sorted<T>(values:List[T]) result:List[T]"
+    }
+  ],
+  "std/math": [
+    {
+      "name": "abs",
+      "kind": "function",
+      "detail": "fun abs(value:f64) result:f64"
+    },
+    {
+      "name": "min",
+      "kind": "function",
+      "detail": "fun min(a:f64,b:f64) result:f64"
+    },
+    {
+      "name": "max",
+      "kind": "function",
+      "detail": "fun max(a:f64,b:f64) result:f64"
+    },
+    {
+      "name": "clamp",
+      "kind": "function",
+      "detail": "fun clamp(value:f64,low:f64,high:f64) result:f64"
+    },
+    {
+      "name": "sign",
+      "kind": "function",
+      "detail": "fun sign(value:f64) result:int"
+    },
+    {
+      "name": "square",
+      "kind": "function",
+      "detail": "fun square(value:f64) result:f64"
+    },
+    {
+      "name": "cube",
+      "kind": "function",
+      "detail": "fun cube(value:f64) result:f64"
+    },
+    {
+      "name": "lerp",
+      "kind": "function",
+      "detail": "fun lerp(a:f64,b:f64,t:f64) result:f64"
+    },
+    {
+      "name": "inverse_lerp",
+      "kind": "function",
+      "detail": "fun inverse_lerp(a:f64,b:f64,value:f64) result:f64"
+    },
+    {
+      "name": "remap",
+      "kind": "function",
+      "detail": "fun remap(value:f64,in_low:f64,in_high:f64,out_low:f64,out_high:f64) result:f64"
+    },
+    {
+      "name": "degrees",
+      "kind": "function",
+      "detail": "fun degrees(radians:f64) result:f64"
+    },
+    {
+      "name": "radians",
+      "kind": "function",
+      "detail": "fun radians(degrees:f64) result:f64"
+    },
+    {
+      "name": "pow",
+      "kind": "function",
+      "detail": "fun pow(base:f64,exponent:int) result:f64"
+    },
+    {
+      "name": "gcd",
+      "kind": "function",
+      "detail": "fun gcd(a:int,b:int) result:int"
+    },
+    {
+      "name": "lcm",
+      "kind": "function",
+      "detail": "fun lcm(a:int,b:int) result:int"
+    },
+    {
+      "name": "factorial",
+      "kind": "function",
+      "detail": "fun factorial(n:int) result:int"
+    }
+  ],
+  "std/random": [
+    {
+      "name": "random",
+      "kind": "function",
+      "detail": "fun random() result:f64"
+    },
+    {
+      "name": "rng",
+      "kind": "function",
+      "detail": "fun rng(low:int,high:int) result:int"
+    },
+    {
+      "name": "rng_bool",
+      "kind": "function",
+      "detail": "fun rng_bool() result:bool"
+    },
+    {
+      "name": "choise",
+      "kind": "function",
+      "detail": "fun choise(values:List[int]) result:int"
+    },
+    {
+      "name": "choice",
+      "kind": "function",
+      "detail": "fun choice(values:List[int]) result:int"
+    },
+    {
+      "name": "shuffle",
+      "kind": "function",
+      "detail": "fun shuffle(values:List[int]) result:List[int]"
+    },
+    {
+      "name": "pick",
+      "kind": "function",
+      "detail": "fun pick(chances:int,total:int) result:bool"
+    }
+  ],
+  "std/stats": [
+    {
+      "name": "sum",
+      "kind": "function",
+      "detail": "fun sum(values:List[f64]) result:f64"
+    },
+    {
+      "name": "product",
+      "kind": "function",
+      "detail": "fun product(values:List[f64]) result:f64"
+    },
+    {
+      "name": "mean",
+      "kind": "function",
+      "detail": "fun mean(values:List[f64]) result:f64"
+    },
+    {
+      "name": "minimum",
+      "kind": "function",
+      "detail": "fun minimum(values:List[f64]) result:f64"
+    },
+    {
+      "name": "maximum",
+      "kind": "function",
+      "detail": "fun maximum(values:List[f64]) result:f64"
+    },
+    {
+      "name": "median",
+      "kind": "function",
+      "detail": "fun median(values:List[f64]) result:f64"
+    },
+    {
+      "name": "variance",
+      "kind": "function",
+      "detail": "fun variance(values:List[f64]) result:f64"
+    },
+    {
+      "name": "span",
+      "kind": "function",
+      "detail": "fun span(values:List[f64]) result:f64"
+    }
+  ]
+}

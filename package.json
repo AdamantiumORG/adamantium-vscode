@@ -1,0 +1,181 @@
+{
+  "name": "adamantium",
+  "displayName": "Adamantium",
+  "description": "Language support for the Adamantium compiler",
+  "version": "0.1.0",
+  "publisher": "adamantium-language",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onLanguage:adamantium"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Compiler execution requires a trusted workspace.",
+      "restrictedConfigurations": [
+        "adamantium.compilerPath"
+      ]
+    },
+    "virtualWorkspaces": false
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "lint": "tsc --noEmit -p .",
+    "test": "npm run compile && node test/run.cjs",
+    "vscode:prepublish": "npm run bundle",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "test:host": "code --extensionDevelopmentPath=. --extensionTestsPath=./test/host.cjs",
+    "bundle": "npm run compile && esbuild out/extension.js --bundle --platform=node --external:vscode --outfile=out/extension.js --allow-overwrite"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.0",
+    "vscode-oniguruma": "^2.0.0",
+    "vscode-textmate": "^9.0.0"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "adamantium",
+        "aliases": [
+          "Adamantium"
+        ],
+        "extensions": [
+          ".ad"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "adamantium",
+        "scopeName": "source.adamantium",
+        "path": "./syntaxes/adamantium.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "adamantium",
+        "path": "./snippets/adamantium.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "adamantium.build",
+        "title": "Adamantium: Build"
+      },
+      {
+        "command": "adamantium.buildRelease",
+        "title": "Adamantium: Build Release"
+      },
+      {
+        "command": "adamantium.check",
+        "title": "Adamantium: Check"
+      },
+      {
+        "command": "adamantium.run",
+        "title": "Adamantium: Run"
+      },
+      {
+        "command": "adamantium.selectCompiler",
+        "title": "Adamantium: Select Compiler"
+      },
+      {
+        "command": "adamantium.version",
+        "title": "Adamantium: Show Compiler Version"
+      },
+      {
+        "command": "adamantium.formatProject",
+        "title": "Adamantium: Format Project"
+      }
+    ],
+    "configuration": {
+      "title": "Adamantium",
+      "properties": {
+        "adamantium.compilerPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Compiler executable path or command. Empty searches workspace builds and PATH."
+        },
+        "adamantium.defaultBuildMode": {
+          "type": "string",
+          "enum": [
+            "dev",
+            "release"
+          ],
+          "default": "dev",
+          "scope": "resource"
+        },
+        "adamantium.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Check saved projects on open and save."
+        },
+        "adamantium.enableCompletion": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource"
+        },
+        "adamantium.enableHover": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource"
+        }
+      }
+    },
+    "taskDefinitions": [
+      {
+        "type": "adamantium",
+        "required": [
+          "project"
+        ],
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "Adamantium project directory"
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "adamantium",
+        "owner": "adamantium-run",
+        "source": "Adamantium",
+        "fileLocation": "absolute",
+        "pattern": [
+          {
+            "regexp": "^(error|warning)\\[([^\\]]+)\\]: (.*)$",
+            "severity": 1,
+            "code": 2,
+            "message": 3
+          },
+          {
+            "regexp": "^\\s*--> (.*):(\\d+):(\\d+)\\s*$",
+            "file": 1,
+            "line": 2,
+            "column": 3
+          }
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "string-width": "^4.2.3"
+  }
+}

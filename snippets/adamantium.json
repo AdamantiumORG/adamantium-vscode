@@ -1,0 +1,94 @@
+{
+  "Main": {
+    "prefix": "main",
+    "body": [
+      "fun main() {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Main"
+  },
+  "Function": {
+    "prefix": "fun",
+    "body": [
+      "fun ${1:name}(${2:value:int}) result:${3:int} {",
+      "\tresult = ${4:value};",
+      "\t$0",
+      "}"
+    ],
+    "description": "Function"
+  },
+  "Range loop": {
+    "prefix": "for",
+    "body": [
+      "for ${1:index} in ${2:0}..${3:10} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Range loop"
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Until loop": {
+    "prefix": "until",
+    "body": [
+      "until ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Until loop"
+  },
+  "Loop": {
+    "prefix": "loop",
+    "body": [
+      "loop {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Loop"
+  },
+  "Condition": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Condition"
+  },
+  "Variable": {
+    "prefix": "var",
+    "body": [
+      "var ${1:name} = ${2:0};$0"
+    ],
+    "description": "Variable"
+  },
+  "Print line": {
+    "prefix": "print",
+    "body": [
+      "print.newline(${1:\"Hello, Adamantium!\"});$0"
+    ],
+    "description": "Print line"
+  },
+  "Input": {
+    "prefix": "input",
+    "body": [
+      "input(${1:\"Prompt: \"})$0"
+    ],
+    "description": "Input"
+  },
+  "Assert": {
+    "prefix": "assert",
+    "body": [
+      "assert(${1:condition});$0"
+    ],
+    "description": "Assert"
+  }
+}
